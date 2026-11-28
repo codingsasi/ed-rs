@@ -1,0 +1,95 @@
+# Global commands g, v, G, V.
+
+[g-print]
+stdin = '''
+g/the/p
+g/the/n
+g/the/
+'''
+
+[v-delete]
+stdin = '''
+v/e/d
+,p
+'''
+
+[g-multi-command]
+stdin = '''
+g/law/s/law/LAW/\
+s/of/OF/\
+p
+'''
+
+[g-append]
+stdin = '''
+g/^of/a\
+-- after of --
+,n
+'''
+
+[g-move]
+stdin = '''
+g/^/m0
+,n
+'''
+
+[g-delete-all]
+stdin = '''
+g/./d
+=
+'''
+
+[g-nested-error]
+mode = "pipe"
+stdin = '''
+g/a/g/b/p
+p
+'''
+
+[g-range]
+stdin = '''
+3,6g/e/n
+3,6v/e/n
+'''
+
+[G-interactive]
+mode = "pipe"
+stdin = '''
+G/law/
+p
+s/law/LAW/p
+&
+'''
+
+[V-interactive]
+mode = "pipe"
+stdin = '''
+V/e/
+p
+d
+
+'''
+
+[G-null-command]
+mode = "pipe"
+stdin = '''
+G/the/
+
+
+'''
+
+[g-undo]
+stdin = '''
+g/a/d
+=
+u
+=
+'''
+
+[g-empty-re-reuse]
+stdin = '''
+/law/
+g//n
+v//d
+,p
+'''

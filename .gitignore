@@ -1,0 +1,22 @@
+# build outputs
+.venv/
+build/
+target/
+__pycache__/
+.pytest_cache/
+*.gcda
+*.gcno
+
+# GNU ed source is fetched and checked by `make fetch`
+third_party/
+
+# kept locally, not in the repository
+docs/
+findings/
+llm/runs/
+llm/MODEL.md
+eval/*.json
+eval/*.md
+eval/builds/
+baseline/c2rust/*
+!baseline/c2rust/build.sh

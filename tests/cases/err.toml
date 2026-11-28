@@ -1,0 +1,109 @@
+# Error handling: each line below should fail; H turns on messages.
+
+[unknown-command]
+mode = "pipe"
+stdin = '''
+H
+@
+1,2 x y
+kz1
+kA
+1,2q
+w
+'''
+
+[suffix-errors]
+mode = "pipe"
+stdin = '''
+H
+pq
+1dx
+1,2jy
+=x
+fx
+'''
+
+[destination-errors]
+mode = "pipe"
+stdin = '''
+H
+1m
+1t
+1,3m2
+1mx
+'''
+
+[write-errors]
+mode = "pipe"
+files = { "ro/keep" = "" }
+stdin = '''
+H
+w nodir/file
+w ro
+r nodir/file
+e nodir/file
+q
+'''
+
+[undo-nothing]
+mode = "pipe"
+args = ["-s"]
+stdin = '''
+H
+u
+'''
+
+[no-filename]
+mode = "pipe"
+args = ["-s"]
+stdin = '''
+H
+w
+r
+e
+f
+'''
+
+[shell-errors]
+mode = "pipe"
+stdin = '''
+H
+!!
+r !
+'''
+
+[unexpected-address]
+mode = "pipe"
+stdin = '''
+H
+1e test.txt
+1f
+1h
+1u
+2q
+1!cat
+'''
+
+[error-then-ok-file-mode]
+stdin = '''
+14p
+1p
+'''
+
+[error-then-ok-pipe-mode]
+mode = "pipe"
+stdin = '''
+14p
+1p
+'''
+
+[mark-errors]
+mode = "pipe"
+stdin = '''
+H
+'ap
+1ka
+1d
+'ap
+k
+'''

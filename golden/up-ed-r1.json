@@ -1,0 +1,34 @@
+{
+ "case": {
+  "name": "up-ed-r1",
+  "args": [
+   "test.txt"
+  ],
+  "stdin": "H\n7r test.bin\nu\nu\n.r\n# empty read at current address should not modify the current address\n.r empty\nf test.bin\n-7r\n0r !echo hello world\n1\nr !! %\n# to be undone\nr test.txt\nu\nw out.o\n",
+  "mode": "file",
+  "files": {
+   "empty": "",
+   "test.bin": {
+    "base64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+   },
+   "test.txt": "This natural inequality of the two powers of population and of\nproduction in the earth, and that great law of our nature which must\nconstantly keep their effects equal, form the great difficulty that to\nme appears insurmountable in the way to the perfectibility of society.\nAll other arguments are of slight and subordinate consideration in\ncomparison of this. I see no way by which man can escape from the weight\nof this law which pervades all animated nature. No fancied equality, no\nagrarian regulations in their utmost extent, could remove the pressure\nof it even for a single century. And it appears, therefore, to be\ndecisive against the possible existence of a society, all the members of\nwhich should live in ease, happiness, and comparative leisure; and feel\nno anxiety about providing the means of subsistence for themselves and\ntheir families.\n"
+  },
+  "source": "upstream"
+ },
+ "result": {
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "855\nNewline appended\n257\n855\n0\ntest.bin\nNewline appended\n256\n12\nhello world\necho hello world test.bin\n21\n855\n2257\n",
+  "stderr": "",
+  "files": {
+   "empty": "",
+   "out.o": {
+    "base64": "aGVsbG8gd29ybGQKVGhpcyBuYXR1cmFsIGluZXF1YWxpdHkgb2YgdGhlIHR3byBwb3dlcnMgb2YgcG9wdWxhdGlvbiBhbmQgb2YKcHJvZHVjdGlvbiBpbiB0aGUgZWFydGgsIGFuZCB0aGF0IGdyZWF0IGxhdyBvZiBvdXIgbmF0dXJlIHdoaWNoIG11c3QKY29uc3RhbnRseSBrZWVwIHRoZWlyIGVmZmVjdHMgZXF1YWwsIGZvcm0gdGhlIGdyZWF0IGRpZmZpY3VsdHkgdGhhdCB0bwptZSBhcHBlYXJzIGluc3VybW91bnRhYmxlIGluIHRoZSB3YXkgdG8gdGhlIHBlcmZlY3RpYmlsaXR5IG9mIHNvY2lldHkuCkFsbCBvdGhlciBhcmd1bWVudHMgYXJlIG9mIHNsaWdodCBhbmQgc3Vib3JkaW5hdGUgY29uc2lkZXJhdGlvbiBpbgpjb21wYXJpc29uIG9mIHRoaXMuIEkgc2VlIG5vIHdheSBieSB3aGljaCBtYW4gY2FuIGVzY2FwZSBmcm9tIHRoZSB3ZWlnaHQKb2YgdGhpcyBsYXcgd2hpY2ggcGVydmFkZXMgYWxsIGFuaW1hdGVkIG5hdHVyZS4gTm8gZmFuY2llZCBlcXVhbGl0eSwgbm8KAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/wpUaGlzIG5hdHVyYWwgaW5lcXVhbGl0eSBvZiB0aGUgdHdvIHBvd2VycyBvZiBwb3B1bGF0aW9uIGFuZCBvZgpwcm9kdWN0aW9uIGluIHRoZSBlYXJ0aCwgYW5kIHRoYXQgZ3JlYXQgbGF3IG9mIG91ciBuYXR1cmUgd2hpY2ggbXVzdApjb25zdGFudGx5IGtlZXAgdGhlaXIgZWZmZWN0cyBlcXVhbCwgZm9ybSB0aGUgZ3JlYXQgZGlmZmljdWx0eSB0aGF0IHRvCm1lIGFwcGVhcnMgaW5zdXJtb3VudGFibGUgaW4gdGhlIHdheSB0byB0aGUgcGVyZmVjdGliaWxpdHkgb2Ygc29jaWV0eS4KQWxsIG90aGVyIGFyZ3VtZW50cyBhcmUgb2Ygc2xpZ2h0IGFuZCBzdWJvcmRpbmF0ZSBjb25zaWRlcmF0aW9uIGluCmNvbXBhcmlzb24gb2YgdGhpcy4gSSBzZWUgbm8gd2F5IGJ5IHdoaWNoIG1hbiBjYW4gZXNjYXBlIGZyb20gdGhlIHdlaWdodAoAAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4/QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1+f4CBgoOEhYaHiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/Cm9mIHRoaXMgbGF3IHdoaWNoIHBlcnZhZGVzIGFsbCBhbmltYXRlZCBuYXR1cmUuIE5vIGZhbmNpZWQgZXF1YWxpdHksIG5vCmFncmFyaWFuIHJlZ3VsYXRpb25zIGluIHRoZWlyIHV0bW9zdCBleHRlbnQsIGNvdWxkIHJlbW92ZSB0aGUgcHJlc3N1cmUKb2YgaXQgZXZlbiBmb3IgYSBzaW5nbGUgY2VudHVyeS4gQW5kIGl0IGFwcGVhcnMsIHRoZXJlZm9yZSwgdG8gYmUKZGVjaXNpdmUgYWdhaW5zdCB0aGUgcG9zc2libGUgZXhpc3RlbmNlIG9mIGEgc29jaWV0eSwgYWxsIHRoZSBtZW1iZXJzIG9mCndoaWNoIHNob3VsZCBsaXZlIGluIGVhc2UsIGhhcHBpbmVzcywgYW5kIGNvbXBhcmF0aXZlIGxlaXN1cmU7IGFuZCBmZWVsCm5vIGFueGlldHkgYWJvdXQgcHJvdmlkaW5nIHRoZSBtZWFucyBvZiBzdWJzaXN0ZW5jZSBmb3IgdGhlbXNlbHZlcyBhbmQKdGhlaXIgZmFtaWxpZXMuCmFncmFyaWFuIHJlZ3VsYXRpb25zIGluIHRoZWlyIHV0bW9zdCBleHRlbnQsIGNvdWxkIHJlbW92ZSB0aGUgcHJlc3N1cmUKb2YgaXQgZXZlbiBmb3IgYSBzaW5nbGUgY2VudHVyeS4gQW5kIGl0IGFwcGVhcnMsIHRoZXJlZm9yZSwgdG8gYmUKZGVjaXNpdmUgYWdhaW5zdCB0aGUgcG9zc2libGUgZXhpc3RlbmNlIG9mIGEgc29jaWV0eSwgYWxsIHRoZSBtZW1iZXJzIG9mCndoaWNoIHNob3VsZCBsaXZlIGluIGVhc2UsIGhhcHBpbmVzcywgYW5kIGNvbXBhcmF0aXZlIGxlaXN1cmU7IGFuZCBmZWVsCm5vIGFueGlldHkgYWJvdXQgcHJvdmlkaW5nIHRoZSBtZWFucyBvZiBzdWJzaXN0ZW5jZSBmb3IgdGhlbXNlbHZlcyBhbmQKdGhlaXIgZmFtaWxpZXMuCmhlbGxvIHdvcmxkIHRlc3QuYmluCg=="
+   },
+   "test.bin": {
+    "base64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+   },
+   "test.txt": "This natural inequality of the two powers of population and of\nproduction in the earth, and that great law of our nature which must\nconstantly keep their effects equal, form the great difficulty that to\nme appears insurmountable in the way to the perfectibility of society.\nAll other arguments are of slight and subordinate consideration in\ncomparison of this. I see no way by which man can escape from the weight\nof this law which pervades all animated nature. No fancied equality, no\nagrarian regulations in their utmost extent, could remove the pressure\nof it even for a single century. And it appears, therefore, to be\ndecisive against the possible existence of a society, all the members of\nwhich should live in ease, happiness, and comparative leisure; and feel\nno anxiety about providing the means of subsistence for themselves and\ntheir families.\n"
+  }
+ }
+}

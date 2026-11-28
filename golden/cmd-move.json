@@ -1,0 +1,32 @@
+{
+ "case": {
+  "name": "cmd-move",
+  "args": [
+   "-s",
+   "test.txt"
+  ],
+  "stdin": "1,2m$\n,n\n$m0\n1,2n\n3m3\n5,6m7\n,n\n",
+  "mode": "file",
+  "files": {
+   "empty": "",
+   "test.bin": {
+    "base64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+   },
+   "test.txt": "This natural inequality of the two powers of population and of\nproduction in the earth, and that great law of our nature which must\nconstantly keep their effects equal, form the great difficulty that to\nme appears insurmountable in the way to the perfectibility of society.\nAll other arguments are of slight and subordinate consideration in\ncomparison of this. I see no way by which man can escape from the weight\nof this law which pervades all animated nature. No fancied equality, no\nagrarian regulations in their utmost extent, could remove the pressure\nof it even for a single century. And it appears, therefore, to be\ndecisive against the possible existence of a society, all the members of\nwhich should live in ease, happiness, and comparative leisure; and feel\nno anxiety about providing the means of subsistence for themselves and\ntheir families.\n"
+  },
+  "source": "ours"
+ },
+ "result": {
+  "exit_code": 2,
+  "timed_out": false,
+  "stdout": "1\tconstantly keep their effects equal, form the great difficulty that to\n2\tme appears insurmountable in the way to the perfectibility of society.\n3\tAll other arguments are of slight and subordinate consideration in\n4\tcomparison of this. I see no way by which man can escape from the weight\n5\tof this law which pervades all animated nature. No fancied equality, no\n6\tagrarian regulations in their utmost extent, could remove the pressure\n7\tof it even for a single century. And it appears, therefore, to be\n8\tdecisive against the possible existence of a society, all the members of\n9\twhich should live in ease, happiness, and comparative leisure; and feel\n10\tno anxiety about providing the means of subsistence for themselves and\n11\ttheir families.\n12\tThis natural inequality of the two powers of population and of\n13\tproduction in the earth, and that great law of our nature which must\n1\tproduction in the earth, and that great law of our nature which must\n2\tconstantly keep their effects equal, form the great difficulty that to\n1\tproduction in the earth, and that great law of our nature which must\n2\tconstantly keep their effects equal, form the great difficulty that to\n3\tme appears insurmountable in the way to the perfectibility of society.\n4\tAll other arguments are of slight and subordinate consideration in\n5\tagrarian regulations in their utmost extent, could remove the pressure\n6\tcomparison of this. I see no way by which man can escape from the weight\n7\tof this law which pervades all animated nature. No fancied equality, no\n8\tof it even for a single century. And it appears, therefore, to be\n9\tdecisive against the possible existence of a society, all the members of\n10\twhich should live in ease, happiness, and comparative leisure; and feel\n11\tno anxiety about providing the means of subsistence for themselves and\n12\ttheir families.\n13\tThis natural inequality of the two powers of population and of\n?\n",
+  "stderr": "",
+  "files": {
+   "empty": "",
+   "test.bin": {
+    "base64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+   },
+   "test.txt": "This natural inequality of the two powers of population and of\nproduction in the earth, and that great law of our nature which must\nconstantly keep their effects equal, form the great difficulty that to\nme appears insurmountable in the way to the perfectibility of society.\nAll other arguments are of slight and subordinate consideration in\ncomparison of this. I see no way by which man can escape from the weight\nof this law which pervades all animated nature. No fancied equality, no\nagrarian regulations in their utmost extent, could remove the pressure\nof it even for a single century. And it appears, therefore, to be\ndecisive against the possible existence of a society, all the members of\nwhich should live in ease, happiness, and comparative leisure; and feel\nno anxiety about providing the means of subsistence for themselves and\ntheir families.\n"
+  }
+ }
+}

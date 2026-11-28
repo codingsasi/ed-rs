@@ -1,0 +1,51 @@
+name: rust-tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component clippy
+          rustup default 1.99.1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build ed-rs
+        working-directory: rust/ed-rs
+        run: cargo build --release --offline --locked
+
+      - name: Clippy (report only)
+        working-directory: rust/ed-rs
+        run: cargo clippy --release --offline --locked
+
+      - name: Golden tests (350 cases)
+        run: python -m harness check --ed rust/ed-rs/target/release/ed -j 4
+
+      - name: Build the C ed as reference
+        run: |
+          sudo apt-get install -y lzip
+          make PY=python build/c-plain/ed
+
+      - name: Terminal tests (pty)
+        run: ED_BIN=rust/ed-rs/target/release/ed python -m pytest tests/test_interactive.py -o addopts= -v
+
+      - name: Differential fuzzing, C ed vs ed-rs (2,000 scripts)
+        run: make PY=python fuzz-rs FUZZ_N=2000 FUZZ_SEED=7 JOBS=4
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: fuzz-findings
+          path: findings/

@@ -1,0 +1,197 @@
+# Command-line options and start-up behaviour.
+
+[help]
+args = ["--help"]
+
+[help-short]
+args = ["-h"]
+
+[version]
+args = ["--version"]
+
+[version-short]
+args = ["-V"]
+
+[bad-option]
+args = ["--nope"]
+
+[bad-short-option]
+args = ["-Z", "test.txt"]
+
+[missing-prompt-arg]
+args = ["-p"]
+
+[prompt]
+mode = "pipe"
+args = ["-p", "*> ", "test.txt"]
+stdin = '''
+1p
+P
+2p
+P
+3p
+'''
+
+[prompt-long]
+mode = "pipe"
+args = ["--prompt=ed: ", "-s", "test.txt"]
+stdin = '''
+1p
+'''
+
+[verbose]
+mode = "pipe"
+args = ["-v", "test.txt"]
+stdin = '''
+1,2,3,4p
+14p
+q
+Q
+'''
+
+[quiet-missing]
+args = ["-q", "missing.txt"]
+stdin = '''
+p
+'''
+
+[missing-file-noquiet]
+args = ["missing.txt"]
+stdin = '''
+a
+x
+.
+w
+'''
+
+[missing-file-pipe]
+mode = "pipe"
+args = ["missing.txt"]
+stdin = '''
+a
+x
+.
+w
+q
+'''
+
+[loose-exit]
+args = ["-l", "-s", "test.txt"]
+stdin = '''
+14p
+q
+'''
+
+[hyphen-is-script]
+args = ["-", "test.txt"]
+stdin = '''
+1p
+'''
+
+[restricted]
+mode = "pipe"
+args = ["-r", "-s", "test.txt"]
+stdin = '''
+!echo no
+r !echo no
+w !cat
+w /tmp/nope
+e ../x
+f sub/name
+w ok.txt
+1p
+'''
+
+[red-like-paths]
+mode = "pipe"
+args = ["-r", "-s", "sub/a.txt"]
+files = { "sub/a.txt" = "x\n" }
+stdin = '''
+p
+'''
+
+[strip-cr]
+args = ["--strip-trailing-cr", "-s", "crlf.txt"]
+files = { "crlf.txt" = "one\r\ntwo\r\nthree\n" }
+stdin = '''
+,l
+w out.txt
+'''
+
+[no-strip-cr]
+args = ["-s", "crlf.txt"]
+files = { "crlf.txt" = "one\r\ntwo\r\nthree\n" }
+stdin = '''
+,l
+'''
+
+[traditional]
+args = ["-G", "-s", "test.txt"]
+stdin = '''
+1s/the/THE/
+1p
+2s
+2p
+'''
+
+[shell-filename]
+args = ["-s", "!printf 'x\ny\n'"]
+stdin = '''
+,n
+f
+w
+'''
+
+[extra-args-ignored]
+args = ["-s", "test.txt", "other"]
+stdin = '''
+1p
+'''
+
+[plus-line-past-end]
+mode = "pipe"
+args = ["-s", "+99", "test.txt"]
+stdin = '''
+.=
+'''
+
+[plus-bad]
+args = ["-s", "+x", "test.txt"]
+
+[not-newline-terminated]
+args = ["-s", "nonl.txt"]
+files = { "nonl.txt" = "no newline at end" }
+stdin = '''
+,l
+a
+added
+.
+w
+'''
+
+[nonl-read-write]
+files = { "nonl.txt" = "tail" }
+stdin = '''
+$r nonl.txt
+$-1,$l
+w out.txt
+'''
+
+[binary-file]
+args = ["test.bin"]
+stdin = '''
+1,3l
+w out.bin
+'''
+
+[directory-arg]
+args = ["-s", "dir"]
+files = { "dir/keep" = "" }
+stdin = '''
+p
+'''
+
+[lines-env-z]
+stdin = '''
+1z
+'''

@@ -1,0 +1,319 @@
+# Characterization cases: one or more per ed command.
+# Each table is one case. Keys: args (default ["-s", "test.txt"]),
+# stdin (the script), mode ("file" or "pipe", default "file"),
+# files (extra starting files, name = content).
+# Literal strings ('''...''') keep backslashes as typed.
+
+[append]
+stdin = '''
+a
+new line after 13
+.
+1a
+after one
+.
+0a
+at top
+.
+,p
+'''
+
+[append-dot-escape]
+stdin = '''
+$a
+..
+.x
+.
+$-1,$p
+'''
+
+[insert]
+stdin = '''
+1i
+before one
+.
+0i
+also top
+.
+$i
+before last
+.
+1,3n
+$-1,$n
+'''
+
+[change]
+stdin = '''
+2,3c
+replaced two and three
+.
+1,3p
+c
+again
+.
+.p
+'''
+
+[change-empty]
+stdin = '''
+1,$c
+.
+=
+p
+'''
+
+[delete]
+stdin = '''
+2,4d
+=
+.p
+$d
+.p
+1,$d
+=
+'''
+
+[print-number-list]
+stdin = '''
+1p
+2,3n
+4l
+5,6P
+$=
+.=
+=
+'''
+
+[list-escapes]
+args = ["-s", "test.bin"]
+stdin = '''
+,l
+'''
+
+[list-long]
+args = ["-s", "long.txt"]
+files = { "long.txt" = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ttab\\back$dollar\n" }
+stdin = '''
+l
+n
+p
+'''
+
+[join]
+stdin = '''
+1,3j
+1p
+2j
+=
+4,5jp
+$-1,$j
+,n
+'''
+
+[move]
+stdin = '''
+1,2m$
+,n
+$m0
+1,2n
+3m3
+5,6m7
+,n
+'''
+
+[transfer]
+stdin = '''
+1,2t$
+$-1,$n
+3t0
+1p
+2,3t3
+,n
+'''
+
+[mark]
+stdin = '''
+3kx
+5ky
+'x,'yp
+'xd
+'xp
+'''
+
+[undo]
+stdin = '''
+1d
+u
+1p
+u
+1p
+$a
+x
+.
+u
+u
+$p
+'''
+
+[undo-global]
+stdin = '''
+g/the/s//THE/
+,p
+u
+,p
+'''
+
+[write]
+stdin = '''
+w out1
+1,3w out2
+4W out2
+5,6wq out3
+'''
+
+[write-quit-default]
+stdin = '''
+1d
+wq
+'''
+
+[quit-modified]
+mode = "pipe"
+stdin = '''
+1d
+q
+q
+'''
+
+[quit-forced]
+mode = "pipe"
+stdin = '''
+1d
+Q
+'''
+
+[edit]
+mode = "pipe"
+files = { "other.txt" = "one\ntwo\n" }
+stdin = '''
+e other.txt
+,p
+f
+1d
+e test.txt
+E test.txt
+1p
+f
+'''
+
+[edit-default-name]
+files = { "other.txt" = "one\ntwo\n" }
+stdin = '''
+f other.txt
+e
+,p
+f
+'''
+
+[read]
+files = { "other.txt" = "one\ntwo\n" }
+stdin = '''
+r other.txt
+$-2,$p
+0r other.txt
+1,3p
+2r
+=
+'''
+
+[read-shell]
+stdin = '''
+r !echo from shell
+$p
+0r !printf 'a\nb\n'
+1,3p
+'''
+
+[write-shell]
+stdin = '''
+1,2w !cat
+w !wc -l
+'''
+
+[shell-escape]
+mode = "pipe"
+args = ["test.txt"]
+stdin = '''
+!echo hello
+!!
+!echo %
+1d
+!echo after
+q
+Q
+'''
+
+[filename]
+stdin = '''
+f
+f newname.txt
+f
+w
+'''
+
+[help-verbose]
+stdin = '''
+1,2,3,4p
+h
+H
+1,2,3,4p
+H
+xyz
+'''
+
+[scroll]
+stdin = '''
+1z3
+z2
+z
+.=
+5z0
+'''
+
+[scroll-window]
+args = ["-s", "test.txt"]
+stdin = '''
+z5
+z
+'''
+
+[comment-and-null]
+stdin = '''
+# a comment
+3
++
+
+-
+.=
+'''
+
+[equals]
+stdin = '''
+=
+2=
+/law/=
+'''
+
+[copy-paste]
+stdin = '''
+2,3y
+$x
+$-1,$p
+1x
+1,3p
+'''
+
+[copy-paste-empty]
+stdin = '''
+x
+'''

@@ -1,0 +1,101 @@
+# Addressing: numbers, offsets, ranges, searches, marks, separators.
+
+[basic]
+stdin = '''
+1p
+$p
+.p
+5
+.p
+-p
++p
+^p
+--p
+++p
+-2p
++3p
+'''
+
+[ranges]
+stdin = '''
+2,4p
+,p
+%p
+;p
+3;+2p
+3,+2p
+,5p
+5,p
+2,3,4p
+'''
+
+[search-forward-back]
+stdin = '''
+/law/p
+//p
+?the?p
+??p
+/^of/p
+?society\.$?n
+/no such thing/p
+p
+'''
+
+[search-wrap]
+stdin = '''
+$
+/This/n
+1
+?families?n
+'''
+
+[search-offsets]
+stdin = '''
+/law/+1p
+/law/-1,/law/+1n
+/law/;//n
+'''
+
+[marks-range]
+stdin = '''
+2ka
+6kb
+'a,'bn
+'a;+1n
+'b-'ap
+'''
+
+[address-errors]
+mode = "pipe"
+stdin = '''
+0p
+14p
+-20p
+'zp
+1,0p
+$+1p
+/[/p
+p
+'''
+
+[numbers-and-spaces]
+stdin = '''
+ 2 p
+2 , 4 n
+1 + 1 p
+3--p
+1+++p
+'''
+
+[empty-buffer]
+args = ["-s"]
+stdin = '''
+p
+=
+a
+only
+.
+,n
+1d
+=
+'''

@@ -1,0 +1,149 @@
+# Substitute command and regular expressions.
+
+[basic]
+stdin = '''
+1s/natural/NATURAL/
+1p
+s/o/0/g
+p
+2s/the/THE/2
+2p
+3s/e/E/gp
+'''
+
+[flags-print]
+stdin = '''
+1s/This/That/p
+2s/in/IN/n
+3s/the/THE/l
+4s/e/3/gpn
+'''
+
+[ampersand-and-groups]
+stdin = '''
+1s/natural/[&]/p
+2s/\(production\) \(in\)/\2 \1/p
+3s/.*/<&>/p
+4s/a/\&/gp
+5s/\(o\)\(t\)/\2\1/2p
+'''
+
+[newline-in-replacement]
+stdin = '''
+1s/ /\
+/p
+,n
+'''
+
+[repeat-last]
+stdin = '''
+1s/the/THE/
+3s
+3p
+5s//X/g
+5p
+6s/e/E/
+6s
+6s
+6p
+g/law/s//LAW/
+,p
+'''
+
+[delimiters]
+stdin = '''
+1s|natural|NAT|p
+2s#in#IN#p
+3s,e,E,gp
+4s.a.A.p
+'''
+
+[percent-replacement]
+stdin = '''
+1s/This/X/
+2s/production/%/p
+3s/constantly/%/p
+'''
+
+[global-substitute-count]
+stdin = '''
+,s/the/THE/g
+,p
+,s/THE/the/3
+,p
+'''
+
+[anchors-classes]
+stdin = '''
+,s/^/> /
+,s/$/ </
+1,3p
+g/[[:upper:]]/p
+v/[[:upper:]]/n
+,s/[[:digit:]]/D/g
+'''
+
+[bre-features]
+stdin = '''
+/\<law\>/p
+/a\{2\}/p
+/^[A-Z][a-z]*\b/p
+/tion\>/n
+g/e\{3,\}/n
+'''
+
+[ere]
+args = ["-E", "-s", "test.txt"]
+stdin = '''
+/(law|nature)/p
+1s/(This) (natural)/\2 \1/p
+g/e{2}/n
+/a+n/p
+,s/o+/0/g
+1,3p
+'''
+
+[case-insensitive]
+stdin = '''
+/THIS/Ip
+/this/Ip
+1s/THIS/that/Ip
+g/AND/In
+'''
+
+[empty-match]
+stdin = '''
+1s/x*/-/gp
+2s/b*/!/p
+'''
+
+[no-match]
+mode = "pipe"
+stdin = '''
+1s/zzz/yyy/
+p
+,s/zzz/yyy/
+s
+'''
+
+[subst-errors]
+mode = "pipe"
+stdin = '''
+s
+1s/a
+1s/a/b/q
+1s/\(a/b/
+1s/a/\1/
+1s/a/b/0
+p
+'''
+
+[ere-errors]
+mode = "pipe"
+args = ["-E", "-s", "test.txt"]
+stdin = '''
+/(/p
+/a{1/p
+1s/(a)/\2/
+p
+'''

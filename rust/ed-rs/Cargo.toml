@@ -1,0 +1,16 @@
+[package]
+name = "ed-rs"
+version = "0.1.0"
+edition = "2021"
+description = "LLM translation of GNU ed 1.22 to Rust"
+license = "GPL-2.0-or-later"
+
+[[bin]]
+name = "ed"
+path = "src/main.rs"
+
+[dependencies]
+libc = "=0.2.177"
+
+[profile.release]
+debug = 1
