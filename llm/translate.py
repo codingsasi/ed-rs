@@ -185,7 +185,10 @@ def mechanical_fix(code: str, module: str | None = None, src_dir: Path | None = 
     # (rule 10 of the system prompt). Prefix colliding ones with the module name.
     if module and src_dir:
         contract = ed_method_names("")
-        mine = set(re.findall(r"\n    fn (\w+)\(", code)) - contract
+        # standard trait methods (impl Default, Drop, ...) are not helpers
+        trait_fns = {"default", "drop", "fmt", "clone", "eq", "ne", "cmp", "partial_cmp", "hash", "from",
+                     "into", "deref", "deref_mut", "next", "as_ref"}
+        mine = set(re.findall(r"\n    fn (\w+)\(", code)) - contract - trait_fns
         theirs = set()
         for p in src_dir.glob("*.rs"):
             if p.stem != module:
