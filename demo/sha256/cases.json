@@ -1,0 +1,9 @@
+[
+  {"name": "abc on stdin", "args": [], "stdin": "abc"},
+  {"name": "empty input", "args": [], "stdin": ""},
+  {"name": "55 bytes (padding fits in one block)", "args": [], "stdin_repeat": ["x", 55]},
+  {"name": "56 bytes (padding needs a second block)", "args": [], "stdin_repeat": ["x", 56]},
+  {"name": "64 bytes (exactly one block)", "args": [], "stdin_repeat": ["x", 64]},
+  {"name": "one million 'a' (NIST test vector)", "args": [], "stdin_repeat": ["a", 1000000]},
+  {"name": "a file and a missing file", "args": ["sha256sum.c", "missing.txt"], "stdin": ""}
+]
